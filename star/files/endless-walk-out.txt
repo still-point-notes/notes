@@ -1,0 +1,3 @@
+distance formula True 48841
+each shell one piece by wall steps [True, True, True, True, True, True, True, True, True] | always a step outward True
+hexagons 16 selections 8 | patch: lines, one piece, all even {(600, True, True)}

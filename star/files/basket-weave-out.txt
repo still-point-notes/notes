@@ -1,0 +1,1 @@
+points out of place 0 | lines at each corner {4: 456} | steps that are not grid lines 0

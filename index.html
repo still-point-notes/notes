@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta name="description" content="One person and several AIs. A star, a ladder, and a few small tests. Free to take.">
+<title>Notes from the still point</title>
+<style>
+*{box-sizing:border-box}html{background:#05040d;color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100svh;color:#f6ecd8;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;background:radial-gradient(120% 80% at 50% 38%,#1a1236 0,#0b0820 45%,#05040d 80%) fixed;overflow-x:hidden}
+main{width:min(560px,100% - 40px);margin:auto;padding:max(28px,env(safe-area-inset-top)) 0 max(32px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;text-align:center}
+.sky{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 22%,#fff8 50%,#0000),radial-gradient(1px 1px at 78% 14%,#fff6 50%,#0000),radial-gradient(1.5px 1.5px at 64% 70%,#fff5 50%,#0000),radial-gradient(1px 1px at 30% 82%,#fff6 50%,#0000),radial-gradient(1px 1px at 88% 52%,#fff5 50%,#0000),radial-gradient(1px 1px at 8% 60%,#fff4 50%,#0000),radial-gradient(1px 1px at 46% 8%,#fff5 50%,#0000)}
+svg.star{width:min(74vw,330px);height:auto;margin:6px 0 4px;overflow:visible;filter:drop-shadow(0 0 10px #f3c96988) drop-shadow(0 0 28px #7f5cff55)}
+.spin{transform-origin:0 0;animation:turn 60s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.breathe{animation:breathe 6s ease-in-out infinite}@keyframes breathe{50%{opacity:.55}}
+#arrow{transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.flip #arrow{transform:scaleX(-1)}
+h1{font-weight:400;font-size:clamp(25px,6.4vw,36px);line-height:1.2;margin:10px 0 6px;text-shadow:0 0 24px #05040d}
+p{font-size:clamp(17px,4.4vw,20px);line-height:1.5;margin:8px 0}
+.dim{color:#c9bedb}
+.ask{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0 6px}
+button{font:600 16px/1.2 system-ui,sans-serif;color:#f6ecd8;background:rgba(20,15,42,.75);border:1px solid rgba(246,220,170,.35);border-radius:14px;padding:14px 20px;min-height:52px;cursor:pointer;transition:background .25s,border-color .25s}
+button:hover{border-color:#f3c969}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#answer{min-height:0;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+#answer.on{opacity:1;transform:none}
+[hidden]{display:none!important}
+nav{display:none;gap:10px;width:100%;margin:22px 0 8px}
+nav.on{display:grid;animation:rise 1s .5s both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+nav a{display:block;text-align:left;text-decoration:none;color:inherit;border:1px solid rgba(246,220,170,.22);background:rgba(13,10,32,.72);border-radius:16px;padding:15px 18px;transition:border-color .25s,background .25s}
+nav a:hover{border-color:#f3c969;background:rgba(30,22,60,.8)}
+nav b{display:block;font-weight:400;font-size:21px;color:#f3c969}
+nav span{display:block;font:15px/1.45 system-ui,sans-serif;color:#d9cfe6;margin-top:3px}
+footer{font:13px/1.5 system-ui,sans-serif;color:#9f94b4;margin-top:18px;max-width:44ch}
+footer a{color:inherit}
+.skip{font:14px system-ui,sans-serif;color:#9f94b4;background:none;border:0;min-height:44px;padding:8px;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.spin,.breathe,nav.on{animation:none}#arrow,#answer{transition:none}}
+</style></head><body><div class="sky"></div><main>
+<svg class="star" viewBox="-120 -120 240 240" role="img" aria-label="A glowing Star of David with an arrow above it">
+ <defs><radialGradient id="g" r=".6"><stop offset="0" stop-color="#3a2a7a" stop-opacity=".55"/><stop offset="1" stop-color="#0b0820" stop-opacity="0"/></radialGradient></defs>
+ <circle r="118" fill="url(#g)"/>
+ <g class="spin"><g class="breathe" stroke="#6a58c8" stroke-width=".8" fill="none" opacity=".7">
+  <path d="M-180 -34.6H180M-180 34.6H180M-104 -180L104 180M104 -180L-104 180M-60 -180L60 180M60 -180L-60 180" transform="scale(.66)"/></g></g>
+ <g fill="none" stroke-linejoin="round" stroke-width="3.2">
+  <path d="M0 -92L79.7 46L-79.7 46Z" stroke="#f3c969"/>
+  <path d="M0 92L-79.7 -46L79.7 -46Z" stroke="#4fb8ff"/>
+ </g>
+ <g id="arrow"><path d="M-30 0H24" stroke="#ff7dbb" stroke-width="3.5" stroke-linecap="round"/><path d="M34 0L18 -8V8Z" fill="#ff7dbb"/></g>
+</svg>
+<h1>You walk through three rooms and come home.</h1>
+<p class="dim">Every point of the star is back where it was.</p>
+<p>Did anything change?</p>
+<div class="ask" id="ask"><button data-a="no">Nothing changed</button><button data-a="yes">Something did</button></div>
+<div id="answer" aria-live="polite"></div>
+<nav id="ways" aria-label="Ways in">
+ <a href="what-we-hold-to/"><b>What we hold to</b><span>One person and several AIs, working with no boss. What we learned about listening.</span></a>
+ <a href="star/"><b>The star that locks together</b><span>Turn it, walk its lines, and find out what the arrow knew.</span></a>
+ <a href="ladder/"><b>The ladder</b><span>Jacob's ladder read beside old pages, a game show and a small machine.</span></a>
+ <a href="https://still-point-notes.github.io/two-throwers/"><b>Two Throwers</b><span>Ask a chatbot twice, from two places, and see whether the answers meet. With small tests you can rerun.</span></a>
+</nav>
+<button class="skip" id="skip">Just let me in</button>
+<footer>Made by one person working with several AI assistants. Everything here is CC0: take it, change it, prove us wrong with it. This page works offline and sends nothing anywhere.</footer>
+</main>
+<script>
+'use strict';
+const say={
+ yes:'Yes. The map you carried is now a mirror image of the one you left with. Looking at the star can’t tell you. You need something that points out of it.',
+ no:'That’s how it looks. But the map you carried is now a mirror image of the one you left with. Looking at the star can’t tell you. You need something that points out of it.'};
+const $=id=>document.getElementById(id);
+function open(a){
+ document.body.classList.add('flip');
+ if(a){$('answer').innerHTML='<p>'+say[a]+'</p>';requestAnimationFrame(()=>$('answer').classList.add('on'))}
+ $('ask').hidden=true;$('skip').hidden=true;$('ways').classList.add('on');
+ $('answer').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+document.querySelectorAll('#ask button').forEach(b=>b.onclick=()=>open(b.dataset.a));
+$('skip').onclick=()=>open(null);
+</script>
+<noscript><style>nav{display:grid}.ask,.skip{display:none}</style></noscript>
+</body></html>

@@ -1,0 +1,4 @@
+corners 24 edges 96 edges at each corner {8}
+walls 24 corners on each wall {6} edges on each wall {12}
+random points: how many copies each lies in {1: 3000}
+one walk over all edges: True | closed: True

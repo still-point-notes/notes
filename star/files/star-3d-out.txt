@@ -1,0 +1,3 @@
+points 100000 | inside a star 0.49946 | not covered exactly once 0
+grooves on one star 12 | meeting at each corner [4, 4, 4, 4, 4, 4]
+every groove once without lifting: True | ends where it began: True

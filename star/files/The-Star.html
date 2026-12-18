@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>The star that locks together</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#05040d;color:#f6ecd8;overflow:hidden;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:fixed;left:0;right:0;top:0;padding:max(22px,env(safe-area-inset-top)) 24px 0;text-align:center;pointer-events:none}
+h1{font-weight:400;font-size:clamp(22px,3.2vw,34px);letter-spacing:.01em;margin:0;text-shadow:0 0 30px #05040d,0 0 12px #05040d}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:0 16px max(20px,env(safe-area-inset-bottom));text-align:center;pointer-events:none}
+#say{font-size:clamp(16px,1.6vw,20px);line-height:1.45;max-width:46ch;margin:0 auto 16px;min-height:2.9em;display:flex;align-items:flex-end;justify-content:center;text-shadow:0 0 14px #05040d,0 0 5px #05040d,0 0 2px #05040d;transition:opacity .35s}
+nav{display:inline-flex;gap:4px;padding:5px;border-radius:16px;background:rgba(16,12,34,.72);border:1px solid rgba(246,220,170,.2);pointer-events:auto;max-width:100%}
+button{font:600 15px/1.2 system-ui,sans-serif;color:#d9cfe6;background:none;border:0;border-radius:11px;padding:13px 17px;min-height:46px;cursor:pointer;transition:background .25s,color .25s}
+button:hover{color:#fff}button[aria-pressed=true]{background:#f3c969;color:#1b1230}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-height:460px){header{padding-top:8px}h1{font-size:18px}#say{font-size:14px;min-height:0;max-width:none;margin-bottom:7px}.foot{padding-bottom:8px}button{min-height:44px;padding:8px 14px}}
+@media(max-width:520px){button{padding:11px 9px;font-size:13.5px}nav{gap:2px}}
+#no{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;font-size:19px}
+</style></head><body>
+<canvas id="c" aria-label="A glowing four-dimensional shape turning slowly. Drag to turn it."></canvas>
+<header><h1>The star that locks together</h1></header>
+<div class="foot"><p id="say" aria-live="polite"></p>
+<nav><button data-m="turn">Turn</button><button data-m="walk">Walk the grooves</button><button data-m="lock">Lock together</button><button data-m="star">Find the star</button></nav></div>
+<div id="no">This page needs WebGL, and this browser has it switched off.</div>
+<script>
+'use strict';
+// ---------- the shape: the 24-cell, 24 corners in three families of eight ----------
+const V=[],F=[];
+for(let i=0;i<4;i++)for(const s of[1,-1]){const v=[0,0,0,0];v[i]=s;V.push(v);F.push(0)}
+for(let k=0;k<16;k++){const v=[0,1,2,3].map(i=>k>>i&1?-.5:.5);V.push(v);F.push(v.filter(x=>x<0).length%2?2:1)}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];
+const E=[],T=[],near=(a,b)=>Math.abs(dot(V[a],V[b])-.5)<1e-9;
+for(let a=0;a<24;a++)for(let b=a+1;b<24;b++)if(near(a,b)){E.push([a,b]);for(let c=b+1;c<24;c++)if(near(a,c)&&near(b,c))T.push([a,b,c])}
+const N=[];for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)for(const s of[1,-1])for(const t of[1,-1]){const n=[0,0,0,0];n[i]=s;n[j]=t;N.push(n)}
+const COL=[[1,.62,.1],[.06,.62,1],[1,.12,.5]];
+// one closed walk over all 96 lines, going as straight as it can
+const walk=(()=>{const adj=V.map(()=>new Set());E.forEach(([a,b])=>{adj[a].add(b);adj[b].add(a)});const st=[0],out=[];
+ while(st.length){const v=st[st.length-1];if(adj[v].size){const p=st[st.length-2];let best=null,bs=-9;for(const w of adj[v]){let s=0;if(p!==undefined)s=dot(V[w].map((x,i)=>x-V[v][i]),V[v].map((x,i)=>x-V[p][i]));if(s>bs){bs=s;best=w}}adj[v].delete(best);adj[best].delete(v);st.push(best)}else out.push(st.pop())}return out})();
+// the flat star: 18 real lines of the pattern, and the weave it belongs to
+const U=[1,0,0,0],W=[.5,.5,.5,.5],at=(m,n)=>U.map((x,i)=>m*x+n*W[i]);
+const rim=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]],star=[],weave=[];
+rim.forEach((a,i)=>{const b=rim[(i+1)%6],t=[a[0]+b[0],a[1]+b[1]];star.push([at(...a),at(...b)],[at(...a),at(...t)],[at(...b),at(...t)])});
+for(let m=-12;m<=12;m++)for(let n=-12;n<=12;n++)if(m%2||n%2)for(const[i,j]of[[1,0],[0,1],[-1,1]])if((m+i)%2||(n+j)%2){const a=at(m,n),b=at(m+i,n+j);const r=Math.hypot(...a.map((x,k)=>(x+b[k])/2));if(r<7)weave.push([a,b,r])}
+// ---------- turning in four dimensions ----------
+const I4=()=>[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+const spin=(M,i,j,a)=>{const c=Math.cos(a),s=Math.sin(a),x=M[i],y=M[j];M[i]=x.map((p,k)=>c*p-s*y[k]);M[j]=x.map((p,k)=>s*p+c*y[k])};
+const tidy=M=>{for(let i=0;i<4;i++){for(let j=0;j<i;j++){const d=dot(M[i],M[j]);M[i]=M[i].map((x,k)=>x-d*M[j][k])}const l=Math.hypot(...M[i]);M[i]=M[i].map(x=>x/l)}};
+const q=Math.sqrt,FACE=[[1,0,0,0],[0,1/q(3),1/q(3),1/q(3)],[0,1/q(2),-1/q(2),0],[0,-1/q(6),-1/q(6),2/q(6)]];
+let M=I4();spin(M,0,3,.55);spin(M,1,2,.5);spin(M,1,3,.35);spin(M,0,2,.3);
+// ---------- drawing ----------
+const cv=document.getElementById('c'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
+if(!gl){document.getElementById('no').style.display='grid';throw new Error('no webgl')}
+const prog=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,'precision highp float;'+f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'c');gl.bindAttribLocation(p,2,'b');gl.linkProgram(p);const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return{p,u}};
+const VS='attribute vec2 p;attribute vec4 c;attribute vec3 b;varying vec4 k;varying vec3 w;void main(){k=c;w=b;gl_Position=vec4(p,0.,1.);}';
+const glass=prog(VS,'varying vec4 k;varying vec3 w;void main(){float e=min(w.x,min(w.y,w.z));float g=.35+1.5*exp(-e*9.);gl_FragColor=vec4(k.rgb*k.a*g,1.);}');
+const beam=prog(VS,'varying vec4 k;varying vec3 w;void main(){if(w.y<0.){float r=dot(w.xz,w.xz),m=max(0.,1.-r);gl_FragColor=vec4(k.rgb*k.a*m*m*(exp(-r*55.)*1.6+exp(-r*9.)*.45+.12*m),1.);return;}float d=abs(w.x);float core=exp(-d*d*w.y),halo=exp(-d*d*5.)-.0067;vec3 c=k.rgb*(halo*w.z+core)+vec3(1.,.95,.86)*core*core*.3;gl_FragColor=vec4(c*k.a,1.);}');
+const QV='attribute vec2 p;varying vec2 t;void main(){t=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+const blur=prog(QV,'varying vec2 t;uniform sampler2D s;uniform vec2 d;void main(){vec3 c=texture2D(s,t).rgb*.227;c+=(texture2D(s,t+d*1.385).rgb+texture2D(s,t-d*1.385).rgb)*.316;c+=(texture2D(s,t+d*3.231).rgb+texture2D(s,t-d*3.231).rgb)*.0703;gl_FragColor=vec4(c,1.);}');
+const last=prog(QV,'varying vec2 t;uniform sampler2D s,g,h;uniform vec2 r;uniform float z;float n(vec2 x){return fract(sin(dot(x,vec2(12.9898,78.233)))*43758.5453);}void main(){vec2 q=(t-.5)*vec2(r.x/r.y,1.);float d=length(q);vec3 b=mix(vec3(.075,.045,.17),vec3(.012,.01,.035),smoothstep(0.,.85,d));vec2 a=gl_FragCoord.xy/3.;float f=n(floor(a));vec2 o=fract(a)-.5;b+=vec3(.8,.8,1.)*step(.9985,f)*smoothstep(.5,0.,length(o))*(.25+.2*sin(z*.7+f*9e3));vec3 c=texture2D(s,t).rgb+texture2D(g,t).rgb*.75+texture2D(h,t).rgb*1.05;float l=dot(c,vec3(.3,.55,.15));c=max(vec3(0.),mix(vec3(l),c,1.3));c=1.-exp(-c*1.3);c=b*(1.-.6*max(c.r,max(c.g,c.b)))+c;c+=(n(gl_FragCoord.xy)-.5)/190.;gl_FragColor=vec4(c,1.);}');
+const buf=gl.createBuffer(),quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+let R=null,w=0,h=0,px=1,fine=1,slow=0,skip=true,first=true;document.addEventListener('visibilitychange',()=>{skip=true});
+const target=(w,h)=>{const t=gl.createTexture(),f=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f,w,h}};
+function size(){px=Math.min(devicePixelRatio||1,2)*fine;const a=Math.max(2,Math.round(innerWidth*px)),b=Math.max(2,Math.round(innerHeight*px));if(a===w&&b===h)return;if(R)R.forEach(x=>{gl.deleteTexture(x.t);gl.deleteFramebuffer(x.f)});w=cv.width=a;h=cv.height=b;const c=n=>[Math.max(2,w/n|0),Math.max(2,h/n|0)];R=[target(w,h),target(...c(3)),target(...c(3)),target(...c(10)),target(...c(10))]}
+const S=10,tri=new Float32Array(25*96*3*9),lin=new Float32Array(9*6*6000);let nt=0,nl=0;
+// state that eases toward each mode
+const mode={now:'turn',lock:0,star:0,walk:0},want={turn:[0,0,0],walk:[0,0,1],lock:[1,0,0],star:[.55,1,0]};
+const SAY={turn:'A shape in four dimensions, turning. Drag to turn it yourself.',walk:'Ninety-six lines, each one walked once, ending where it began.',lock:'In four dimensions, copies of it fit with no gaps. These are their shadows, so they seem to overlap.',star:'Seen from just the right side, the star appears, its points reaching into the copies next door.'};
+let zoom=1,step=0,flat=0;
+const cx=()=>0,cy=()=>innerHeight<460?.13:.045;
+function proj(v){ // 4D to the screen, with perspective in both extra directions
+ const x=dot(M[0],v),y=dot(M[1],v),z=dot(M[2],v),o=dot(M[3],v),p=1-flat,a=2.9/Math.max(.8,2.9-o*p),b=4.2/Math.max(1.2,4.2-z*a*p),s=view*a*b;
+ return[x*s*h/w,y*s+cy(),a*b,(z+o)*.5]}
+let view=.5;
+const shade=d=>Math.max(.12,Math.min(1.5,.62+d*.62));
+function putT(a,b,c,ca,cb,cc,al){for(const[v,k,q]of[[a,ca,0],[b,cb,1],[c,cc,2]]){tri[nt++]=v[0];tri[nt++]=v[1];tri[nt++]=k[0];tri[nt++]=k[1];tri[nt++]=k[2];tri[nt++]=al*shade(v[3]);tri[nt++]=q===0?1:0;tri[nt++]=q===1?1:0;tri[nt++]=q===2?1:0}}
+function putL(a,b,ca,cb,al,wd,core=60,halo=.3){if(nl+54>lin.length)return;let dx=(b[0]-a[0])*w,dy=(b[1]-a[1])*h;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
+ const r=wd*px*Math.min(1.5,Math.max(.75,Math.min(w,h)/px/760)),e=(v,s,t)=>[v[0]+(-dy*s*r*v[2]+dx*t*r*.12)*2/w,v[1]+(dx*s*r*v[2]+dy*t*r*.12)*2/h];
+ for(const[v,k,s,t]of[[a,ca,-1,-1],[a,ca,1,-1],[b,cb,1,1],[a,ca,-1,-1],[b,cb,1,1],[b,cb,-1,1]]){const o=e(v,s,t);lin[nl++]=o[0];lin[nl++]=o[1];lin[nl++]=k[0];lin[nl++]=k[1];lin[nl++]=k[2];lin[nl++]=al*shade(v[3]);lin[nl++]=s;lin[nl++]=core;lin[nl++]=halo}}
+function putDot(p,r,k,al){if(nl+54>lin.length)return;for(const[s,t]of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]]){lin[nl++]=p[0]+s*r*h/w;lin[nl++]=p[1]+t*r;lin[nl++]=k[0];lin[nl++]=k[1];lin[nl++]=k[2];lin[nl++]=al;lin[nl++]=s;lin[nl++]=-1;lin[nl++]=t}}
+const GOLD=[1,.72,.24],HOT=[1,.93,.74];
+function scene(t){nt=nl=0;const L=mode.lock,A=mode.star,K=mode.walk;
+ const home=V.map(proj),dim=1-.72*A-.62*K*(1-A)-.5*L*(1-A);
+ for(const[a,b,c]of T)putT(home[a],home[b],home[c],COL[F[a]],COL[F[b]],COL[F[c]],.06*dim);
+ for(const[a,b]of E)putL(home[a],home[b],COL[F[a]],COL[F[b]],.6*dim,10);
+ if(L>.01){const far=1+1.6*(1-L)**2,al=L*(1-.6*A);
+  for(const n of N){const P=V.map(v=>proj(v.map((x,i)=>x+n[i]*far)));
+   for(const[a,b,c]of T)putT(P[a],P[b],P[c],COL[F[a]],COL[F[b]],COL[F[c]],.005*al);
+   for(const[a,b]of E)putL(P[a],P[b],COL[F[a]],COL[F[b]],.075*al,8,60,.16)}}
+ if(A>.02){const s=A*A;for(const[a,b,r]of weave){const g=s*Math.max(0,1-r/6.6)*.34*Math.min(1,Math.max(0,s*9-r));if(g>.004)putL(proj(a),proj(b),[.62,.55,1],[.62,.55,1],g,8,50,.25)}
+  const breathe=1+.1*Math.sin(t*1.4);for(const[a,b]of star)putL(proj(a),proj(b),GOLD,GOLD,1.25*s*breathe,21,120,.34)}
+ if(K>.01){const n=walk.length-1,i=Math.floor(step),f=step-i;
+  for(let j=0;j<i;j++){const age=step-j-1,g=.42+1.1*Math.exp(-age*.42);putL(home[walk[j]],home[walk[j+1]],GOLD,GOLD,g*K,9+9*Math.exp(-age*.6),90,.3)}
+  if(i<n){const a=V[walk[i]],b=V[walk[i+1]],p=proj(a.map((x,k)=>x+(b[k]-x)*f));putL(home[walk[i]],p,GOLD,HOT,1.35*K,18,90,.35);
+   putDot(p,.085*(1+.12*Math.sin(t*5)),HOT,1.5*K)}}
+}
+const paint=(P,data,n)=>{gl.useProgram(P.p);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,n),gl.DYNAMIC_DRAW);for(const[i,s,o]of[[0,2,0],[1,4,8],[2,3,24]]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,s,gl.FLOAT,false,36,o)}gl.drawArrays(gl.TRIANGLES,0,n/9)};
+const full=(P,to)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,to?to.f:null);gl.viewport(0,0,to?to.w:w,to?to.h:h);gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.disableVertexAttribArray(1);gl.disableVertexAttribArray(2);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3)};
+const tex=(i,t,u)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(u,i)};
+function soften(from,a,b){gl.useProgram(blur.p);for(let i=0;i<2;i++){tex(0,(i?a:from).t,blur.u.s);gl.uniform2f(blur.u.d,1/a.w,0);full(blur,b);tex(0,b.t,blur.u.s);gl.uniform2f(blur.u.d,0,1/a.h);full(blur,a)}}
+// ---------- moving ----------
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let held=false,vx=0,vy=0,lx=0,ly=0,t0=0,T0=0,pts=new Map(),gap=0;
+function frame(ms){const dt=Math.min(.1,(ms-t0)/1000||.016);const gap1=ms-t0;if(skip||gap1>4000)skip=false;else slow=gap1>100?slow+12:gap1>26?slow+1:Math.max(0,slow-2);if(slow>40&&fine>.36){fine*=gap1>100?.65:.82;slow=0}t0=ms;T0+=dt;size();
+ const g=want[mode.now],ez=(a,b,r)=>a+(b-a)*(1-Math.exp(-dt*r));mode.lock=ez(mode.lock,g[0],1.5);mode.star=ez(mode.star,g[1],1.7);mode.walk=ez(mode.walk,g[2],3);flat=ez(flat,mode.now==='star'?1:mode.now==='lock'?.62:0,2.2);
+ const low=innerHeight<460,portrait=Math.min(1,w/h*1.36)*(low?.8:1),base=.56*portrait*(mode.now==='lock'?.5:mode.now==='star'?.66:1);if(first){view=base;first=false}view=ez(view,base*zoom,2.2);
+ if(mode.now==='star'){if(!held){for(let i=0;i<4;i++)M[i]=M[i].map((x,k)=>ez(x,FACE[i][k],2));tidy(M)}}
+ else if(!held){const r=calm?0:mode.now==='walk'?.55:1;spin(M,0,3,dt*.21*r);spin(M,1,2,dt*.13*r);spin(M,0,2,dt*.1*r)}
+ if(!held){vx*=Math.exp(-dt*2.5);vy*=Math.exp(-dt*2.5);if(mode.now!=='star'){spin(M,0,2,vx*dt);spin(M,1,2,vy*dt)}}
+ if(mode.now==='walk'){step+=dt*2.6;if(step>walk.length+5)step=0}
+ scene(T0);gl.bindFramebuffer(gl.FRAMEBUFFER,R[0].f);gl.viewport(0,0,w,h);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);paint(glass,tri,nt);paint(beam,lin,nl);gl.disable(gl.BLEND);
+ soften(R[0],R[1],R[2]);soften(R[1],R[3],R[4]);
+ gl.useProgram(last.p);tex(0,R[0].t,last.u.s);tex(1,R[1].t,last.u.g);tex(2,R[3].t,last.u.h);gl.uniform2f(last.u.r,w,h);gl.uniform1f(last.u.z,calm?0:T0);full(last,null);requestAnimationFrame(frame)}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);held=true;lx=e.clientX;ly=e.clientY;vx=vy=0;gap=0};
+cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size>1){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom=Math.max(.4,Math.min(3,zoom*d/gap));gap=d;return}
+ const dx=(e.clientX-lx)/170,dy=(e.clientY-ly)/170;lx=e.clientX;ly=e.clientY;spin(M,0,2,-dx);spin(M,1,2,dy);spin(M,0,3,-dx*.35);vx=-dx*22;vy=dy*22};
+cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);gap=0;held=pts.size>0;if(held){const p=[...pts.values()][0];lx=p[0];ly=p[1]}};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.4,Math.min(3,zoom*Math.exp(-e.deltaY*.0011)))},{passive:false});
+const say=document.getElementById('say'),bs=[...document.querySelectorAll('nav button')];
+function go(m){mode.now=m;zoom=1;if(m==='walk')step=0;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));say.style.opacity=0;setTimeout(()=>{say.textContent=SAY[m];say.style.opacity=1},300)}
+bs.forEach(b=>b.onclick=()=>go(b.dataset.m));go('turn');requestAnimationFrame(frame);
+</script></body></html>

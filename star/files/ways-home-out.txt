@@ -1,0 +1,5 @@
+different maps back home 192 | reversed 96 | by shortest trip {3: 12, 4: 50, 5: 84, 6: 45, 0: 1}
+maps that leave the flat star alone 6 | reversed 3 | trips [0, 3, 3, 3, 4, 4]
+arrow out of the drawing [0, 1, -1, 0] tells apart 6
+arrow out of the drawing [0, 1, 0, -1] tells apart 6
+arrow out of the drawing [0, 1, 2, -3] tells apart 6

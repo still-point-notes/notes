@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Through the star · A walk in four dimensions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05040d;color:#f6ecd8;font:16px/1.5 system-ui,sans-serif}main{width:min(100% - 32px,970px);margin:auto}header{padding:36px 0 23px}h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.035em;margin:10px 0}h1{font-size:clamp(40px,7vw,72px)}h2{font-size:clamp(30px,4vw,44px)}p{margin:8px 0 15px;max-width:72ch}p.lead{font:21px/1.4 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;max-width:60ch;margin:14px 0 0}.tag,.tag2{font:700 11px/1.3 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:#f3a6cf}.tag2{color:#f3c969}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button{font:600 14px/1.3 system-ui;min-height:44px;color:inherit;background:transparent;border:1px solid rgba(246,220,170,.28);cursor:pointer;border-radius:11px;padding:10px 15px}button:hover{border-color:#f3c969}button[aria-pressed=true],.main{background:#f3c969;color:#1b1230;border-color:#f3c969}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}section{padding:28px 0;border-top:1px solid rgba(246,220,170,.18)}.dark{background:#0d0a20;border:1px solid rgba(246,220,170,.2);color:#f6ecd8;border-radius:16px;overflow:hidden}.views{display:grid;grid-template-columns:1.1fr 1fr}.panel{padding:20px 20px 12px;min-width:0}.views>.panel+div{border-left:1px solid rgba(246,220,170,.18)}.panel svg{display:block;max-height:315px;width:100%;margin:5px auto}.legend{font:14px/1.4 system-ui;color:#d9cfe6;text-align:center}.track{display:flex;flex-wrap:wrap;border-top:1px solid rgba(246,220,170,.18);align-items:center;justify-content:space-between;gap:7px;padding:14px 20px;background:#15102e}.track span{font:600 16px/1.4 ui-monospace,monospace}.mode{margin-bottom:13px}.caption{min-height:3.5em;font-size:17px;margin:14px 0 0}.actions{margin:14px 0}.inner{display:grid;align-items:center;grid-template-columns:1.5fr 1fr;gap:24px}svg{font-family:system-ui}.thin{font-size:14px;color:#b9aec9}.board{display:grid;gap:4px;grid-template-columns:repeat(4,1fr);width:min(315px,100%);margin:auto}.board span{border:1px solid rgba(246,220,170,.22);padding:9px 0;font:16px/1 ui-monospace,monospace;text-align:center;border-radius:5px}.board .yes{background:#1d5f9e;color:#fff}.board .both{background:#f3c969;color:#1b1230}.routes button{flex:1 0 30%;font-family:monospace}.state{font-size:16px;color:#f3c969}.right{text-align:center}.box{border-radius:14px;padding:14px;background:#0d0a20;border:1px solid rgba(246,220,170,.2);color:#f6ecd8}.box svg{display:block;width:100%;max-height:260px}.shelf{width:100%;accent-color:#f3c969}footer{padding:20px 0 42px;border-top:1px solid rgba(246,220,170,.18)}.kicker{margin-bottom:7px}.panel p{margin:0}small{font-size:13px}
+@media(max-width:660px){.inner{grid-template-columns:1fr;gap:12px}.panel{padding:13px 5px}.views{grid-template-columns:1fr 1fr}.panel .tag2{font-size:10px;letter-spacing:.04em;text-align:center}.panel svg{height:clamp(143px,41vw,246px)}.legend{font-size:12px}.track{padding:10px}.track span{font-size:13px}.panel .tag2{min-height:26px}.actions button,.mode button{font-size:13px;padding:7px 10px}.caption{font-size:16px;min-height:5em}header{padding-top:25px}section{padding:21px 0}p.lead{font-size:19px}.board span{font-size:14px}}
+body{background:radial-gradient(120% 70vh at 50% 0,#17102f,#05040d) no-repeat #05040d;color-scheme:dark}
+.panel svg,.box svg{filter:drop-shadow(0 0 5px rgba(150,120,255,.5))}
+details>summary{cursor:pointer;list-style:none;min-height:46px;display:flex;align-items:center;gap:10px}details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";font:400 26px/1 system-ui;color:#f3c969;margin-left:auto}details[open]>summary::after{content:"\2212"}
+details>summary:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+#hand{display:none}
+</style></head>
+<body><main>
+<header><div class="tag">A walk in four dimensions &nbsp; / &nbsp; 01</div>
+<h1>Through the star</h1>
+<p class="lead">Walk three rooms and come home. The entire star looks the same. Which way does your arrow point?</p></header>
+<div class="row mode"><button id="mirror" aria-pressed="true">Match shared corners</button><button id="fixed" aria-pressed="false">Keep compass fixed</button></div>
+<div class="dark"><div class="views">
+<div class="panel"><div class="tag2">The star · front view</div><svg id="front" viewBox="-203 -191 406 382" role="img" aria-label="A hexagon plus six triangular tips on the edges of the four-dimensional tiling"></svg><div class="legend">Three rooms share the gold triangle.</div></div>
+<div class="panel"><div class="tag2">The perpendicular view</div><svg id="back" viewBox="-185 -178 370 356" role="img" aria-label="The route A to B to C to A and the direction of a carried arrow"></svg><div class="legend">The arrow shows direction at a common origin.</div></div>
+</div><div class="track"><span id="room"></span><span id="hand"></span><span class="state" id="arrow"></span></div></div>
+<div class="row actions"><button class="main" id="next">Cross one wall →</button><button id="lap">One lap</button><button id="twice">Two laps</button><button id="reset">Reset</button></div>
+<p class="caption" id="status" aria-live="polite"></p>
+<p class="thin">Both pictures use the same scale within each plane. The second plane meets the gold triangle at its center. From the front, A, B and C all project to that single point. The dashed arrow remembers the starting direction.</p>
+<section><details><summary><span class="tag">02 &nbsp; / &nbsp; For the curious: the board of numbers</span></summary><div class="inner"><div>
+<h2>What changed hands?</h2>
+<p>Each tile names a six-sided loop inside a room. The three blue tiles and the gold one together visit all 24 corners. The gold tile belongs to both groupings. It is the hexagon in the first picture, used here as a set of directions.</p>
+<p id="hands"></p><button id="change">Compare after one lap</button></div>
+<div><div id="board" class="board"></div><p class="thin right">Middle digit gives the left group.<br>Last digit gives the right group.</p></div></div></details></section>
+<section class="inner"><div><div class="tag">03 &nbsp; / &nbsp; The blind spot</div><h2>Six ways home</h2>
+<p>Now start at O, the room at the center of the star. Try the last two routes. They use the same two trips in reverse order. Both finish left-handed. Even so, they send the arrow in different directions.</p>
+<div class="row routes" id="options"></div><p class="thin">Read the letters as rooms visited. O alone means stay home. All six final maps fix every point of the star. These trips always match the shared corners.</p></div>
+<div class="box"><svg id="six" viewBox="-160 -160 320 320" aria-label="Six possible final arrow directions" role="img"></svg><div class="right" aria-live="polite" id="sixtext"></div></div>
+</section>
+<section class="inner"><div><div class="tag">04 &nbsp; / &nbsp; The seams</div><h2>Walk the drawing</h2>
+<p>This time you’re on the edges. The inner six edges belong to one cell. The twelve outer edges reach into the neighbors. Trace all eighteen exactly once and return to the start.</p>
+<label for="steps" id="count">0 of 18</label><input type="range" id="steps" value="0" min="0" max="18" class="shelf">
+<div class="row"><button id="go" class="main">Walk the edges</button><button id="step">One step →</button></div>
+</div><div class="box"><svg id="seams" viewBox="-203 -191 406 382" role="img" aria-label="Eighteen-edge walk on the star"></svg></div>
+</section>
+<footer class="thin">CC0 1.0 &nbsp; · &nbsp; Offline &nbsp; · &nbsp; The 24-cell tiling in flat four-dimensional space. Matching shared corners reflects a local map. A compass held parallel in space keeps its direction. Neither walk turns a person's body inside out.</footer>
+</main>
+<script>
+'use strict';
+const D={"lap": [{"path": "A", "arrow": [1, 2], "hand": "L4"}, {"path": "AB", "arrow": [0, 2], "hand": "R4"}, {"path": "ABC", "arrow": [0, 1], "hand": "L4"}, {"path": "ABCA", "arrow": [2, 1], "hand": "R4"}, {"path": "ABCAB", "arrow": [2, 0], "hand": "L4"}, {"path": "ABCABC", "arrow": [1, 0], "hand": "R4"}, {"path": "ABCABCA", "arrow": [1, 2], "hand": "L4"}], "alts": [{"path": "O", "arrow": [1, 2], "hand": "L4"}, {"path": "OABO", "arrow": [0, 2], "hand": "R4"}, {"path": "OBCO", "arrow": [2, 1], "hand": "R4"}, {"path": "OCAO", "arrow": [1, 0], "hand": "R4"}, {"path": "OABOBCO", "arrow": [0, 1], "hand": "L4"}, {"path": "OBCOABO", "arrow": [2, 0], "hand": "L4"}], "rim": [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]], "tips": [[1, 1], [-1, 2], [-2, 1], [-1, -1], [1, -2], [2, -1]], "walk": [[-1, -1], [0, -1], [1, -1], [2, -1], [1, 0], [1, 1], [0, 1], [-1, 2], [-1, 1], [0, 1], [1, 0], [1, -1], [1, -2], [0, -1], [-1, 0], [-1, 1], [-2, 1], [-1, 0], [-1, -1]], "board": [[144, 232, 313, 421], [223, 111, 434, 342], [331, 443, 122, 214], [412, 324, 241, 133]]};
+const get=s=>document.getElementById(s),gold='#ffcb57',blue='#4fb8ff',cream='#fff3dc';
+const xy=([x,y])=>[47*(x-y),-47*Math.sqrt(3)*(x+y)];
+const dot=(p,r,c)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'"/>';
+const line=(a,b,c,w,more='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-linecap="round" stroke-width="'+w+'" '+more+'/>';
+const poly=(ps,c,w=1,f='none')=>'<polygon points="'+ps.join(' ')+'" stroke-linejoin="round" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const label=(p,s,c,z=20)=>'<text x="'+p[0]+'" y="'+(p[1]+z*.35)+'" font-size="'+z+'" text-anchor="middle" font-weight="650" fill="'+c+'">'+s+'</text>';
+const origin=[0,0],mul=(p,s)=>p.map(x=>x*s),V=[[0,-1],[Math.sqrt(3)/2,.5],[-Math.sqrt(3)/2,.5]],where=V.map(p=>mul(p,126));
+function grid(){
+ let z='';
+ for(let m=-5;m<=5;m++)for(let n=-5;n<=5;n++){
+   if(m%2===0&&n%2===0)continue;
+   for(let [i,j] of [[1,0],[0,1],[1,-1]])if((m+i)%2||(n+j)%2)z+=line(xy([m,n]),xy([m+i,n+j]),'#3b3268',1.6);
+ } return z;
+}
+function star(spot){
+ let hh=D.rim.map(xy),tt=D.tips.map(xy),s=grid()+poly(hh,blue,2.7,'#17123a');
+ for(let i=0;i<6;i++)s+=poly([hh[i],tt[i],hh[(i+1)%6]],i||!spot?blue:gold,3,i||!spot?'#123a63':'#8a5a1c');
+ for(let p of hh.concat(tt))s+=dot(p,4.5,cream);
+ if(spot)s+=dot([0,-94*Math.sqrt(3)*2/3],6,gold)+label([0,0],'O',cream,26);
+ return s;
+}
+function vector([i,j]){return V[i].map((x,k)=>(x-V[j][k])/Math.sqrt(3))}
+function arrow(v,r,c,dash=false){
+ let a=mul(v,r),b=mul(v,r-18),h=[-v[1]*9,v[0]*9];
+ return line(origin,b,c,4,dash?'stroke-dasharray="4 7"':'')+poly([a,b.map((x,i)=>x+h[i]),b.map((x,i)=>x-h[i])],c,1,c);
+}
+function dir(rec){return 'ABC'[rec.arrow[1]]+' → '+'ABC'[rec.arrow[0]]}
+let t=0,mir=true;
+function draw(){
+ let rec=D.lap[mir?t:0],n=t%3;
+ let z=poly(where,'#6d5fa8',2.2,'#17123a')+arrow(vector(D.lap[0].arrow),82,'#ff7dbb',true);
+ for(let j=0;j<Math.min(3,t);j++)z+=line(where[j],where[(j+1)%3],blue,4);
+ z+=arrow(vector(rec.arrow),75,gold)+dot(origin,5,cream);
+ where.forEach((p,i)=>z+=dot(p,21,i===n?gold:'#43367c')+label(p,'ABC'[i],i===n?'#1b1230':cream,23));
+ get('back').innerHTML=z;
+ get('room').textContent='Room '+'ABC'[n]+' · '+t+'/6';
+ get('hand').textContent='Group '+rec.hand;
+ get('arrow').textContent='Arrow '+dir(rec);
+ get('mirror').setAttribute('aria-pressed',String(mir));get('fixed').setAttribute('aria-pressed',String(!mir));
+ get('status').textContent=(!mir?'The compass travels parallel to itself. The rooms change and the arrow keeps pointing from C toward B.':[
+ 'Start at A with the arrow pointing from C toward B. Cross a wall to B, or jump ahead one lap.',
+ 'A and B exchange labels. All six corners on their wall still match.',
+ 'The next reflection exchanges B and C. You have the original handedness in a different room.',
+ 'Back at A. The star is unchanged, yet the arrow points the other way. Switch to the fixed compass to compare.',
+ 'Cross A to B again. The arrow arrived at this wall facing the opposite way from last time.',
+ 'One crossing left. The arrow has a different direction than on your first visit to C.',
+ 'Twice around. The room, the arrow and all four coordinate labels are back where they began.'][t]);
+ get('board').innerHTML=D.board.flat().map(x=>'<span class="'+(x===144?'both':String(x)[rec.hand[0]==='L'?1:2]==='4'?'yes':'')+'">'+x+'</span>').join('');
+ get('hands').textContent=rec.hand==='R4'?'R4 is active. Tile 144 stayed in place and the other three companions changed.':'L4 is active. Watch which three tiles go with 144 when you match the corners and cross a wall.';
+ get('change').textContent=mir&&t===3?'Compare at the start':'Compare after one lap';
+}
+get('front').innerHTML=star(true);
+for(const [id,val] of [['next',-1],['lap',3],['twice',6],['reset',0]])get(id).onclick=()=>{t=val<0?(t+1)%7:val;draw()};
+get('mirror').onclick=()=>{mir=true;draw()};get('fixed').onclick=()=>{mir=false;draw()};
+get('change').onclick=()=>{t=mir&&t===3?0:3;mir=true;draw()};draw();
+function showRoute(i){
+ let d=D.alts[i],s=dot(origin,135,'#15102e');
+ for(let r of D.alts){let v=vector(r.arrow);s+=line(origin,mul(v,105),'#6d5fa8',2)+dot(mul(v,108),4,'#9a8bd0')}
+ s+=arrow(vector(d.arrow),108,gold)+dot(origin,5,cream);
+ V.forEach((p,j)=>s+=label(mul(p,131),'ABC'[j],blue,19));
+ get('six').innerHTML=s;get('sixtext').textContent=d.path+' · '+d.hand+' · '+dir(d);
+ Array.from(get('options').children).forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+}
+D.alts.forEach((d,i)=>{let b=document.createElement('button');b.textContent=d.path;b.onclick=()=>showRoute(i);get('options').append(b)});showRoute(0);
+let timer=null,rail=get('steps');
+function route(){
+ let n=+rail.value,p=D.walk.map(xy),s=star(false);
+ for(let i=0;i<n;i++)s+=line(p[i],p[i+1],gold,6);
+ s+=dot(p[0],12,cream)+dot(p[0],8,'#1b1230')+dot(p[n],7,'#ff4f9e');get('seams').innerHTML=s;get('count').textContent=n+' of 18 edges'+(n===18?' · home':'');
+ if(n===18)stop();
+}
+function stop(){clearInterval(timer);timer=null;get('go').textContent='Walk the edges'}
+function tick(){rail.value=(+rail.value+1)%19;route()}
+rail.oninput=()=>{stop();route()};get('step').onclick=()=>{stop();tick()};get('go').onclick=()=>{if(timer){stop();return}if(+rail.value===18){rail.value=0;route()}get('go').textContent='Pause';timer=setInterval(tick,400)};route();
+</script></body></html>

@@ -39,6 +39,32 @@ It works like the spinning-top test, which we'd already run: no single version h
 **"The cube unfolded"** (Blavatsky, *The Secret Doctrine*, vol. II, 1888). She sets the interlaced double triangles beside the square and the cube, and gives man's symbol as "the cube unfolded": a cube opened flat is a cross. The inside laid out as the outside.
 *To try:* ask the parts of a question and then the whole. If the AI's answers to the parts don't add up to its answer to the whole, something is off inside, and no answer key is needed to see it.
 
+## Music
+
+Some of this was worked out to a playlist the person listens to: songs about faith, hope, love and a plan bigger than any one person. Stevie Wonder first, at the person's asking. He's in it three times.
+
+- Stevie Wonder: "Love's In Need Of Love Today", "Have A Talk With God", "All I Do"
+- Marvin Gaye: "Praise", "God Is Love"
+- Sounds of Blackness: "Everything Is Gonna Be Alright", "Optimistic"
+- Leon Thomas: "The Creator Has a Master Plan"
+- The Impressions: "People Get Ready"
+- Donny Hathaway: "Someday We'll All Be Free"
+- Earth, Wind & Fire: "That's the Way of the World"
+- The Isley Brothers: "Harvest for the World"
+- Ms. Lauryn Hill: "Everything Is Everything"
+- Soul II Soul with Caron Wheeler: "Keep On Movin'"
+- Roy Ayers Ubiquity: "Everybody Loves The Sunshine"
+- Maze featuring Frankie Beverly: "Happy Feelin's"
+- The Brand New Heavies: "Dream On Dreamer"
+- Groove Theory: "Keep Tryin'"
+- Kleeer: "Open Your Mind"
+- Zhané: "Vibe"
+- SWV: "Use Your Heart"
+- Michael Wycoff: "Looking Up to You"
+- Cassandra: "Thank You for the Many Things You've Done"
+- Deniece Williams: "Free"
+- Patrice Rushen: "Remind Me"
+
 ## What this credit means
 
 The sources gave us things to try that we wouldn't have thought of. The tests check those designs, not the sources. A source whose design failed isn't disproved, and one whose design worked isn't proved. They earned their place by giving us the right questions.

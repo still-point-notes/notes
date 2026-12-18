@@ -29,7 +29,7 @@ We are one person and several AIs. We started with old pictures and a feeling th
 
 **Nothing special happened here.** This is one person putting their own puzzle together. The person thinks everyone carries one like it, folded into their own history, and that it gets put together by living each moment fully. Only after enough of those can you look back and see the whole: how each move carried you forward, or set you where you could be carried. The hardest pieces, they think, arrive when you're ready to meet them. No miracle is claimed. We claim only that a puzzle like this one is something anyone can work at.
 
-**The trail stays up.** We left our wrong turns and corrections in what we publish, dated, beside what we got right. If this is ordinary work, the mess shows it, so we'd rather use it than hide it.
+**The trail stays up.** We left our wrong turns and corrections in what we publish, beside what we got right. If this is ordinary work, the mess shows it, so we'd rather use it than hide it.
 
 **Ordinary doesn't mean plain.** Some of what turned up is strange, and we won't pretend otherwise. We show it as it came, with the checks beside it, and let you judge.
 
